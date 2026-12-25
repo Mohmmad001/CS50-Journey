@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+
+<html lang="en">
+
+    <head>
+        <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500&display=swap" rel="stylesheet">
+        <link href="styles.css" rel="stylesheet">
+        <title>Trivia!</title>
+        <script>
+            // TODO: Add code to check answers to questions
+            function check_Choice() {
+
+
+                document.querySelector("#true").addEventListener("click", function() {
+                    let colour = document.querySelector("#true");
+                    let paragraph = document.querySelector('#numberone');
+                    paragraph.innerHTML = 'correct';
+                    colour.style.backgroundColor = 'Green';
+                })
+
+                document.querySelector("#false1").addEventListener("click", function() {
+                    let colour = document.querySelector("#false1");
+                    let paragraph = document.querySelector('#numberone');
+                    paragraph.innerHTML = 'incorrect';
+                    colour.style.backgroundColor = 'Red';
+
+                })
+
+
+                document.querySelector("#false2").addEventListener("click", function() {
+                    let colour = document.querySelector("#false2");
+                    let paragraph = document.querySelector('#numberone');
+                    paragraph.innerHTML = 'incorrect';
+                    colour.style.backgroundColor = 'Red';
+
+                })
+
+
+            }
+
+            // check the free response answerquerySelector('#free_response_answer')
+            function check_free_answer() {
+
+                let answer = document.querySelector('#free_response_answer').value;
+                let paragraph = document.querySelector('#numbertwo');
+                let colour = document.querySelector('#free_response_answer');
+
+                if (answer == "Au") {
+                    colour.style.backgroundColor = 'Green';
+                    paragraph.innerHTML = 'correct';
+                } else {
+                    colour.style.backgroundColor = 'Red';
+                    paragraph.innerHTML = 'inccorect';
+                }
+            }
+            document.addEventListener("DOMContentLoaded", check_Choice);
+        </script>
+    </head>
+
+    <body>
+        <div class="header">
+            <h1>Trivia!</h1>
+        </div>
+
+        <div class="container">
+            <div class="section">
+                <h2>Part 1: Multiple Choice </h2>
+                <hr>
+                <!-- TODO: Add multiple choice question here -->
+                <h3> Who wrote the novel 1984?</h3>
+
+                <button id="true">George Orwell</button>
+                <button id="false1"> Aldous Huxley</button>
+                <button id="false2">Ray Bradbury</button>
+                <p id='numberone'></p>
+
+            </div>
+
+            <div class="section">
+                <h2>Part 2: Free Response</h2>
+                <hr>
+                <!-- TODO: Add free response question here -->
+                <h3>What is the chemical symbol for gold?</h3>
+
+                <form onsubmit=" check_free_answer(); return false;">
+
+                    <input type="text" id="free_response_answer"></input>
+                    <input type="submit" value="Check the answer"></input>
+
+                </form>
+                <p id='numbertwo'></p>
+
+            </div>
+        </div>
+    </body>
+
+</html>

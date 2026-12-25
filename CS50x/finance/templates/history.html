@@ -1,0 +1,27 @@
+{% extends "layout.html" %}
+
+{% block title %}
+    index
+{% endblock %}
+
+{% block main %}
+<table style="margin: auto;">
+
+    <th style="padding: 50px; text-align: center;">Symbol</th>
+    <th style="padding: 50px; text-align: center;">Shares</th>
+    <th style="padding: 50px; text-align: center;">Price</th>
+    <th style="padding: 50px; text-align: center;">Transacted</th>
+
+    {% for table in history %}
+    <tr>
+            <td>{{table.symbol}}</td>
+                <td>{{table.shares}}</td>
+                    <td>{{table.price | usd }}</td>
+                    <td>{{ table.date  }}</td>
+    </tr>
+{% endfor %}
+{% endblock %}
+
+CREATE TABLE history ( id INTEGER, user_id INTEGER, symbol  TEXT  , shares INTEGER , price INTEGER ,  date DATETIME);
+CREATE TABLE shares ( id INTEGER, user_id INTEGER, symbol  TEXT  , shares INTEGER , price INTEGER);
+

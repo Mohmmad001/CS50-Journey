@@ -1,0 +1,11 @@
+sort1 uses: bubble algorthim
+
+How do you know?: in the last test (sorted .txt) it was the second least runtime after sort2, and because the files are alredy sorted it just takes (n - 1) comaprsion , which explain why it the running time was short
+
+sort2 uses: Merge alogrthim
+
+How do you know?: it has the least runtime among all sorts
+
+sort3 uses: selection sort algorthim
+
+How do you know?: by knowing the sort1 and sort2 uses , we can know the last sort use

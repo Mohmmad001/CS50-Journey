@@ -1,0 +1,28 @@
+{% extends "layout.html" %}
+
+{% block title %}
+    index
+{% endblock %}
+
+{% block main %}
+<table style="margin: auto;">
+
+    <th style="padding: 50px; text-align: center;">Symbol</th>
+    <th style="padding: 50px; text-align: center;">Shares</th>
+    <th style="padding: 50px; text-align: center;">Price</th>
+    <th style="padding: 50px; text-align: center;">TOTAL</th>
+
+{% for inde, total in zipped_data %}
+    <tr>
+            <td>{{inde.symbol}}</td>
+                <td>{{inde.shares}}</td>
+                    <td>{{inde.price | usd }}</td>
+                    <td>{{ total  | usd }}</td>
+    </tr>
+{% endfor %}
+</table>
+<p text-align: left;>the current cash is {{cash | usd}}</p>
+<p text-align: left;>the total value of cash and stocks is {{total_value | usd}}</p>
+
+{% endblock %}
+

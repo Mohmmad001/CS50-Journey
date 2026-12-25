@@ -1,0 +1,13 @@
+{% extends "layout.html" %}
+
+{% block title %}
+    quote_result
+{% endblock %}
+
+{% block main %}
+
+<form >
+    <p> {{ quote["name"] }} {{ quote["symbol"] }}  {{ quote["price"] | usd }}  </p>
+</form>
+
+{% endblock %}
